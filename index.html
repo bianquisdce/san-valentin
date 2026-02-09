@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres ser mi San Valentín? ❤️</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 40px;
+      color: #b30059;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    h1 {
+      font-size: 2.2rem;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .images {
+      margin: 20px 0;
+      font-size: 3rem;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      font-size: 1.2rem;
+    }
+    #noBtn {
+      background-color: #ccc;
+      color: #333;
+    }
+    .hidden {
+      display: none;
+    }
+    iframe {
+      margin-top: 20px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hola mi amor ❤️</h1>
+    <p>
+      Quería aprovechar este día para decirte lo mucho que significas para mí.
+      Cada momento a tu lado hace que mi corazón sonría y me siento muy afortunada de tenerte en mi vida.
+      Este 14 de febrero me encantaría que seas mi Valentín, compartir risas, abrazos y todo lo lindo que nos espera juntos.
+      Eres la persona que hace que mis días sean especiales, y no puedo imaginar un día tan bonito sin ti a mi lado.
+      <br><br>
+      <strong>¿Quieres ser mi Valentín y celebrar juntos este día lleno de amor? ❤️</strong>
+    </p>
+
+    <div class="images">🐼💞🐼 💖💖</div>
+
+    <div id="buttons">
+      <button id="yesBtn">Sí 💘</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <h2 id="finalMessage" class="hidden">¡Sabía que dirías que sí! 💕🐼<br>Te amo ❤️</h2>
+
+    <!-- Música -->
+    <iframe width="300" height="170"
+      src="https://www.youtube.com/embed/dR-T5nnkjvQ?autoplay=1&mute=0"
+      title="Canción de amor"
+      allow="autoplay; encrypted-media">
+    </iframe>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const finalMessage = document.getElementById('finalMessage');
+
+    let noCount = 0;
+    const messages = [
+      '¿Seguro? 🥺',
+      '¿Seguro amor? 🥹❤️',
+      '¿Pero segurísimo mi vida? 😭💘'
+    ];
+
+    noBtn.addEventListener('click', () => {
+      if (noCount < messages.length) {
+        noBtn.textContent = messages[noCount];
+        let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+        yesBtn.style.fontSize = (currentSize + 10) + 'px';
+        noCount++;
+      } else {
+        let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+        yesBtn.style.fontSize = (currentSize + 15) + 'px';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      document.getElementById('buttons').classList.add('hidden');
+      finalMessage.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
